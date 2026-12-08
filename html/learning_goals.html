@@ -45,19 +45,28 @@
                 </ul>
             </div>  
 
-                
+                <!-- Title for html -->
                 <h2 class="heading">Add some of your study goals!</h2>
 
-                <input type="text" id="candidate">
-                    <button onclick="add_goal()" class="goal-button"> Add Goal</button>
-                    <button onclick="remove_goal()" class="goal-button"> Remove Goal</button>
+                <!-- User add/remove goal buttons -->
+                <div class="goals">
+                <input type="text" id="candidate" placeholder="Enter your goals!"/>
+                    <button onclick="add_goal()" class="goal-button" name="goal"> Add Goal</button>
+                    <button onclick="remove_goal()" class="goal-button" name="goal"> Remove Goal</button>
+                </div>
 
+            <!-- Displays user goals -->
             <div class="goals">
-                <ul id="list">
-                </ul>
+                <ul id="list"></ul>
             </div>
 
-    <main> 
+            <!-- Displays user saved goals -->
+            <div class="goals">
+            <h2 class="heading">Your saved goals!</h2>
+                <button onclick="view()" class="button">View saved goals!</button>
+                <ul id="saved_goals"></ul>
+            </div>
+    </body>
   
 
     <!-- Copyright information-->
@@ -65,3 +74,4 @@
         <p>©Copyright 2025 by netromacer. All rights reversed.</p>
     </footer>  
     </body>
+</html>
