@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>  
+    <head>    
+        
+        <meta charset="utf-8">    
+            <title>netromacer's Webpage</title>    
+            <link rel="stylesheet" href="../css/styles.css">   
+            <script src="../js/script.js"></script>
+    </head>  
+    
+    <!-- Onload, checks the local storage if there is a username and preferred theme-->
+    <body onload="display()">    
+
+        <!-- Makes the html header alignment-->
+        <div class="header">
+            <header>
+
+                <!-- Div tag that allows for the layout of the header-->
+                <div class="container">
+
+                    <!-- Time and date location -->
+                    <h2>Current Date and Time</h2>
+                    <p id="clock"></p>
+                    
+                    <!-- Navigation bar -->
+                    <nav>
+                        <ul class="nav-links">
+                            <li><a href="home.html">Home</a></li>
+                            <li><a href="learning_goals.html">Learning Goals</a></li>
+                            <li><a href="timetable.html">Timetable</a></li>
+                            <li><button onclick="toggle_theme()">Toggle Theme</button></li>
+                            <li>
+
+                                <!-- User input for username -->
+                                <form>
+                                    <input type="text" name="user_name" id="input" placeholder="Enter your name!">
+                                    <input type="submit" id="button" value="Apply" onclick="username()">
+                                </form>
+                            </li>  
+                        </ul>
+                    </nav>
+                </div>
+            </header>
+        </div>    
+                <!-- Title for the home page that will display a hello {name} if user inputted a name -->
+                <h1 class="heading" id="heading">Hello!</h1>
+                <h1 class="heading">Welcome to my Website</h1>
+
+                    <!-- This is just a newline space -->
+                    <br></br>
+
+                        <img src="https://www.publicdomainpictures.net/pictures/300000/velka/raven-cawing-1563129799AWW.jpg" alt="Image Not loading!" id="raven">
+                            <p class="caption" id="caption">Picture of cawing raven.</p>
+                            <p class="source-url" id="source-url">Source:https://www.publicdomainpictures.net/en/view-image.php?image=299311&picture=raven-cawing Photographer: Circe Denyer</p>
+
+                <button class="button" onclick="raven_button_fly()">Click here for flying raven!</button>
+                <button class="button" onclick="raven_button_tree()">Click here for raven chilling on a tree!</button>
+    <main> 
+        <article>
+            <!--Just simple information about my studies--> 
+            <h2 class="heading">About Me</h2>
+                <p>Hello, I am a student who is studying Bachlour of Information Technology with a major in Cyber-Security and Networking. I go study at the University of South Australia.</p>
+        
+            <!-- Simple information about my hobbies-->
+            <h3 class="heading">Hobbies</h3>        
+                <p>Some of my hobbies include reading (only now on HTB and online articles), coding, learning and doing martial arts.</p>        
+
+            <!-- Github -->
+            <h3 class="heading">Contacts</h3> 
+                <ul>
+                    <li>Github: https://github.com/netromacer</li>
+                </ul>  
+        </article>      
+
+
+    <!-- Copyright information-->
+    <footer>
+        <p>©Copyright 2025 by netromacer. All rights reversed.</p>
+    </footer>  
+
+    </body>
+</html>
+
