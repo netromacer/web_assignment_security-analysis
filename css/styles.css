@@ -1,0 +1,225 @@
+/* CSS for the whole webpage */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Colour themes */
+
+:root {
+    --primary-color: rgb(0, 18, 117);
+    --secondary-color: rgb(20, 20, 20);
+    --bg-color: rgb(255,255,255);
+    --font-color: rgb(0, 0, 0);
+    --heading-color: rgb(0, 18, 117);
+    --blue: rgba(47, 47, 255, 0.973);
+    --red: rgb(238, 19, 19);
+    --green: rgb(40, 207, 7);
+    --orange: rgb(255, 123, 0);
+
+}
+
+[data-theme="dark"] {
+    --primary-color: rgb(0, 18, 117);
+    --secondary-color: rgb(20, 20, 20);
+    --bg-color: rgb(30, 30, 30);
+    --font-color: rgb(255, 255, 255);
+    --heading-color: rgb(2, 29, 179);
+    --blue: rgba(47, 47, 255, 0.973);
+    --red: rgb(238, 19, 19);
+    --green: rgb(40, 207, 7);
+}
+
+/* CSS for the header */
+header {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 10px 0;
+}
+
+/* CSS for the headings like title page */
+.heading {
+    color: var(--heading-color);
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px;
+}
+
+/* CSS for the body */
+body {
+    background-color: var(--bg-color);
+    color: var(--font-color);
+    font-family: Arial;
+}
+
+/* CSS for the container class */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    overflow: hidden;
+}
+
+/* CSS for the nav tag */
+nav {
+    float: right;
+}
+
+/* CSS for the nav-links class */
+.nav-links {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* CSS for the nav-links class of list */
+.nav-links li {
+    display: inline-block;
+    margin-left: 20px;
+}
+
+/* CSS for the nav-links class of list and hyperlinks */
+.nav-links li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: inline-block;
+}
+
+/* CSS for the button class */
+.button {
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 10px;
+    background-color: var(--secondary-color);
+    color: #fff;
+}
+
+/* CSS for the image */
+img 
+{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 50%;
+    text-align: center;
+}
+
+/* CSS for the paragraph tags */
+p
+{
+    margin: auto;
+    text-align: start;
+    width: 90%;
+}
+
+/* CSS for the caption class */
+.caption 
+{
+    text-align: center;
+    vertical-align: middle;
+    font-style: italic;
+    padding: 2px;
+}
+
+/* CSS for the source-url class */
+.source-url 
+{
+    text-align: center;
+    vertical-align: middle;
+    font-style: italic;
+    padding: 2px;
+}
+
+/* CSS for the main tag of list */
+main li
+{
+    margin: auto;
+    text-align: start;
+    width: 75%;
+}
+
+/* CSS for the footer tag*/
+footer 
+{
+    padding-block: 5%;
+}
+
+.goals
+{
+    margin: auto;
+    text-align: start;
+    width: 75%;
+}
+
+/* CSS for the lecture class */
+.lecture
+{
+    color: var(--red);
+}
+
+/* CSS for the tutorial class */
+.tutorial
+{
+    color: var(--blue);
+}
+
+/* CSS for the practical class */
+.practical
+{
+    color: var(--green);
+}
+
+/* CSS for the sports class */
+.sports
+{
+    color: var(--orange);
+}
+
+/* CSS for the table cells */
+th, td
+{
+    border: 2px solid;
+}
+
+/* CSS for the table */
+table 
+{
+    padding-inline: 10px;
+}
+
+/* CSS for the lecture-table class */
+.lecture-table
+{
+    background-color: var(--red);
+    text-align: center;
+    font-weight: bold;
+}
+
+/* CSS for the tutorial-table class */
+.tutorial-table
+{
+    background-color: var(--blue);
+    text-align: center;
+    font-weight: bold;
+}
+
+/* CSS for the practical-table class */
+.practical-table
+{
+    background-color: var(--green);
+    text-align: center;
+    font-weight: bold;
+}
+
+/* CSS for the sports-table class */
+.sports-table
+{
+    background-color: var(--orange);
+    text-align: center;
+    font-weight: bold;
+}
