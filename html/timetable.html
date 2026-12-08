@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html>  
     <head>    
-        
         <meta charset="utf-8">    
             <title>netromacer's Webpage</title>    
             <link rel="stylesheet" href="../css/styles.css">   
@@ -9,7 +8,7 @@
     </head>  
     
     <!-- Onload, checks the local storage if there is a username and preferred theme-->
-    <body onload="check_local_storage()">  
+    <body onload="display()">    
 
         <!-- Makes the html header alignment-->
         <div class="header">
@@ -21,27 +20,27 @@
                     <!-- Time and date location -->
                     <h2>Current Date and Time</h2>
                     <p id="clock"></p>
-
+                    
                     <!-- Navigation bar -->
                     <nav>
                         <ul class="nav-links">
-                            <li><a href="home.html">Home</a></li>
-                            <li><a href="learning_goals.html">Learning Goals</a></li>
-                            <li><a href="timetable.html">Timetable</a></li>
+                            <li><a href="/html/home.html">Home</a></li>
+                            <li><a href="/html/password.html">Learning Goals</a></li>
+                            <li><a href="/html/timetable.html">Timetable</a></li>
                             <li><button onclick="toggle_theme()">Toggle Theme</button></li>
                             <li>
 
                                 <!-- User input for username -->
                                 <form>
                                     <input type="text" name="user_name" id="input" placeholder="Enter your name!">
-                                    <button type="submit" id="button" onclick="username(name)">Apply</button>
+                                    <input type="submit" id="button" value="Apply" onclick="username()">
                                 </form>
-                            </li> 
+                            </li>  
                         </ul>
                     </nav>
                 </div>
             </header>
-        </div>  
+        </div>    
                 <!-- Title for the Timetable -->
                 <h1 class="heading">Timetable</h1>
 
@@ -174,3 +173,4 @@
     </footer>  
 
     </body>
+</html>
