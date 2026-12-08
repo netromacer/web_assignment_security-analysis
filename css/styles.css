@@ -1,13 +1,14 @@
 /* CSS for the whole webpage */
-* {
+* 
+{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 /* Colour themes */
-
-:root {
+:root 
+{
     --primary-color: rgb(0, 18, 117);
     --secondary-color: rgb(20, 20, 20);
     --bg-color: rgb(255,255,255);
@@ -20,7 +21,8 @@
 
 }
 
-[data-theme="dark"] {
+[data-theme="dark"] 
+{
     --primary-color: rgb(0, 18, 117);
     --secondary-color: rgb(20, 20, 20);
     --bg-color: rgb(30, 30, 30);
@@ -32,14 +34,16 @@
 }
 
 /* CSS for the header */
-header {
+header 
+{
     background-color: var(--primary-color);
     color: #fff;
     padding: 10px 0;
 }
 
 /* CSS for the headings like title page */
-.heading {
+.heading 
+{
     color: var(--heading-color);
     text-align: center;
     margin-left: auto;
@@ -48,14 +52,16 @@ header {
 }
 
 /* CSS for the body */
-body {
+body 
+{
     background-color: var(--bg-color);
     color: var(--font-color);
     font-family: Arial;
 }
 
 /* CSS for the container class */
-.container {
+.container 
+{
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
@@ -63,25 +69,29 @@ body {
 }
 
 /* CSS for the nav tag */
-nav {
+nav 
+{
     float: right;
 }
 
 /* CSS for the nav-links class */
-.nav-links {
+.nav-links 
+{
     list-style-type: none;
     margin: 0;
     padding: 0;
 }
 
 /* CSS for the nav-links class of list */
-.nav-links li {
+.nav-links li 
+{
     display: inline-block;
     margin-left: 20px;
 }
 
 /* CSS for the nav-links class of list and hyperlinks */
-.nav-links li a {
+.nav-links li a 
+{
     color: #fff;
     text-decoration: none;
     padding: 10px 15px;
@@ -89,7 +99,8 @@ nav {
 }
 
 /* CSS for the button class */
-.button {
+.button 
+{
     display: grid;
     align-content: center;
     justify-content: center;
@@ -149,41 +160,63 @@ footer
     padding-block: 5%;
 }
 
+/* CSS for the password class */
+.password
+{
+    margin: auto;
+    text-align: center;
+    width: 90%;
+}
+
+/* CSS for the goals class */
 .goals
 {
     margin: auto;
     text-align: start;
-    width: 75%;
+    width: 50%;
+}
+
+/* CSS for the goal-button class */
+.goal-button
+{
+    padding: 10px;
+    background-color: var(--secondary-color);
+    color: #fff;
 }
 
 /* CSS for the lecture class */
 .lecture
 {
     color: var(--red);
+    font-weight: bold;
 }
 
 /* CSS for the tutorial class */
 .tutorial
 {
     color: var(--blue);
+    font-weight: bold;
 }
 
 /* CSS for the practical class */
 .practical
 {
     color: var(--green);
+    font-weight: bold;
 }
 
 /* CSS for the sports class */
 .sports
 {
     color: var(--orange);
+    font-weight: bold;
 }
 
 /* CSS for the table cells */
 th, td
 {
     border: 2px solid;
+    width: 12.5%
 }
 
 /* CSS for the table */
