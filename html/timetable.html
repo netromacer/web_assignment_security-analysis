@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>  
+    <head>    
+        
+        <meta charset="utf-8">    
+            <title>netromacer's Webpage</title>    
+            <link rel="stylesheet" href="../css/styles.css">   
+            <script src="../js/script.js"></script>
+    </head>  
+    
+    <!-- Onload, checks the local storage if there is a username and preferred theme-->
+    <body onload="check_local_storage()">  
+
+        <!-- Makes the html header alignment-->
+        <div class="header">
+            <header>
+
+                <!-- Div tag that allows for the layout of the header-->
+                <div class="container">
+
+                    <!-- Time and date location -->
+                    <h2>Current Date and Time</h2>
+                    <p id="clock"></p>
+
+                    <!-- Navigation bar -->
+                    <nav>
+                        <ul class="nav-links">
+                            <li><a href="home.html">Home</a></li>
+                            <li><a href="learning_goals.html">Learning Goals</a></li>
+                            <li><a href="timetable.html">Timetable</a></li>
+                            <li><button onclick="toggle_theme()">Toggle Theme</button></li>
+                            <li>
+
+                                <!-- User input for username -->
+                                <form>
+                                    <input type="text" name="user_name" id="input" placeholder="Enter your name!">
+                                    <button type="submit" id="button" onclick="username(name)">Apply</button>
+                                </form>
+                            </li> 
+                        </ul>
+                    </nav>
+                </div>
+            </header>
+        </div>  
+                <!-- Title for the Timetable -->
+                <h1 class="heading">Timetable</h1>
+
+    <main> 
+
+        <!-- Lists the colour keys of what class type is -->
+        <ul>
+            <p>Colour Key</p>
+            <li class="lecture">Lecture</li>
+            <li class="tutorial">Tutorial</li>
+            <li class="practical">Practical</li>
+            <li class="sports">Sports</li>
+        </ul>
+
+        <!-- My Timetable -->
+        <table>
+
+            <!-- Diplays Time and days of the week row-->
+            <tr>
+                <th>Time</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wedensday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saterday</th>
+                <th>Sunday</th>
+            </tr>
+
+            <!-- Diplays times and activies from 9am to 5pm-->
+            <tr>
+                <th>9:00am</th>
+                <td class="lecture-table">I.T</td>
+                <td></td>
+                <td class="tutorial-table">Programming</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                
+            </tr>
+            <tr>
+                <th>10:00am</th>
+                <td class="lecture-table">I.T</td>
+                <td></td>
+                <td class="tutorial-table">Programming</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <th>11:00am</th>
+                <td class="lecture-table">I.T</td>
+                <td></td>
+                <td class="tutorial-table">Programming</td>
+                <td class="practical-table">Networking</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <th>12:00pm</th>
+                <td></td>
+                <td></td>
+                <td></td>                
+                <td class="practical-table">Networking</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            <tr>
+            <tr>
+                <th>1:00pm</th>
+                <td class="tutorial-table">Networking</td>
+                <td class="tutorial-table">I.T</td>
+                <td></td>
+                <td class="practical-table">Networking</td>
+                <td></td>
+                <td class="sports-table">Martial Arts</td>
+                <td></td>
+            <tr>
+            <tr>
+                <th>2:00pm</th>
+                <td class="tutorial-table">Networking</td>
+                <td class="tutorial-table">I.T</td>
+                <td></td>
+                <td class="practical-table">Networking</td>
+                <td></td>
+                <td class="sports-table">Martial Arts</td>
+                <td></td>
+
+            <tr>
+            <tr>
+                <th>3:00pm</th>
+                <td class="tutorial-table">Networking</td>
+                <td class="tutorial-table">I.T</td>
+                <td></td>
+                <td class="practical-table">I.T</td>
+                <td></td>
+                <td class="sports-table">Martial Arts</td>
+                <td></td>
+
+            <tr>
+            <tr>
+                <th>4:00pm</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="practical-table">I.T</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            <tr>
+            <tr>
+                <th>5:00pm</th>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="practical-table">I.T</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            <tr>
+
+        </table>
+
+    <!-- Copyright information-->
+    <footer>
+        <p>©Copyright 2025 by netromacer. All rights reversed.</p>
+    </footer>  
+
+    </body>
