@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>  
+    <head>    
+        
+        <meta charset="utf-8">    
+            <title>netromacer's Webpage</title>    
+            <link rel="stylesheet" href="../css/styles.css">   
+            <script src="../js/script.js"></script>
+    </head>  
+    
+    <!-- Onload, checks the local storage if there is a username and preferred theme-->
+    <body onload="check_local_storage()">    
+        <div class="header">
+            <header>
+                <div class="container">
+                    <h2>Current Date and Time</h2>
+                    <p id="clock"></p>
+
+                    <nav>
+                        <ul class="nav-links">
+                            <li><a href="home.html">Home</a></li>
+                            <li><a href="learning_goals.html">Learning Goals</a></li>
+                            <li><a href="timetable.html">Timetable</a></li>
+                            <li><button onclick="toggle_theme()">Toggle Theme</button></li>
+                            <li>
+                                <form>
+                                    <input type="text" id="input" placeholder="Enter your name!"> 
+                                        <button type="button" onclick="display()">Apply!</button>
+                                </form>
+                            </li> 
+                        </ul>
+                    </nav>
+                </div>
+            </header>
+        </div>    
+                <h1 class="heading">Learning Goals</h1>
+
+            <div class="goals">
+                <h2 class="heading">Here are some of my goals</h2>
+                <ul class="goals">
+                    <li>Get at least Ds in my courses for the first year. (Future self, got a credit and pass in one course :p )</li>
+                    <li>Pass my VORT test and hazardous perception test by end of first semester holidays. (Done hazardous in first semester but done vort roughly Christmas of 2025)</li>
+                    <li>Get in a graduate program, sometime between end of second year to final year. (TBD)</li>
+                    <li>Get a girlfriend before I leave univeristy. (Still maidenless for now XD)</li>
+                </ul>
+            </div>  
+
+                
+                <h2 class="heading">Add some of your study goals!</h2>
+
+                <input type="text" id="candidate">
+                    <button onclick="add_goal()" class="goal-button"> Add Goal</button>
+                    <button onclick="remove_goal()" class="goal-button"> Remove Goal</button>
+
+            <div class="goals">
+                <ul id="list">
+                </ul>
+            </div>
+
+    <main> 
+  
+
+    <!-- Copyright information-->
+    <footer>
+        <p>©Copyright 2025 by netromacer. All rights reversed.</p>
+    </footer>  
+    </body>
