@@ -211,7 +211,7 @@ function password_check()
 {
     if (document.pass.pass.value == "P4ssword$123")
     {
-        window.location = "/html/learning_goals.html";
+        window.location = "../html/learning_goals.html";
     }
     else
     {
