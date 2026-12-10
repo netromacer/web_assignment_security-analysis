@@ -12,14 +12,17 @@ The reason why I am performing a security analysis on a first year's university 
 ## Security Issues
 
 ### Security Issue #1: localStorage
-- vulnerable to cross site scripting (XSS) attacks
-- no encryption
-- no hashing
+The first security issue that is in the website code is the use of localStorage it is used to store only for the username of the website with the key named username and the value being the actual username. While in this case, it is not catastrophic since the data in the localStorage is just username. It can get severe quickly if the introduction of user id or passwords are present since they are not encrypted and also vulnerable to cross site scripting (XSS) attacks.
+<img width="817" height="319" alt="image" src="https://github.com/user-attachments/assets/f53d2e0c-91c6-473c-9f5d-46e86907fc54" />
+
+
+Theoretically if in this case I used localStorage to not only store the username but also the user id and password, the attacker could exfilerate the data through a file explorer if they had physical or remote access to my computer. They could also inject XSS code to potentially make changes to the data or read it easily. 
 
 - attacker could see the information in plaintext
 - attacker could inject XSS code to write, read data easily
 
 - use httpOnly cookies instead
+- link to documentation https://community.owasp.org/HttpOnly
 
 ### Security Issue #2: Unsatinised Code
 - html injection
