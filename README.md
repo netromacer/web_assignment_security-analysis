@@ -45,11 +45,18 @@ The injected code example shows how unsatinised the website code is by using thi
 <br></br>
 
 This injection example showcase shows that the website code is vulnerable to HTML injections.
-
+<br></br>
 
 
 Another example is that if the attacker knows the path of a HTML page, they could easily go to that exact page. For context, I the assignment that I did for this website requires a login page for the learning goals page and the way that I manage to do this is to create another HTML page that was just for the login. So if a user clicks on the learning goals tab, they would go to the login HTML page instead have to input the correct password to login.
+<br></br>
+
 <img width="1980" height="593" alt="image" src="https://github.com/user-attachments/assets/cc5fdb91-0bb6-4f7c-b5b8-ff7acdcf4306" />
+<br></br>
+
+This HTML code shows how does the redirection of the learning goals page works and spoiler warning, it is not that impressive.
+
+<img width="777" height="169" alt="image" src="https://github.com/user-attachments/assets/957cdec5-bb7f-4689-82f2-b4e4f4e6ae7a" />
 
 
 - if user knows the path to website, they can input the path to bypass the security check
