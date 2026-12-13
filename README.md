@@ -29,10 +29,10 @@ The best way to mitigate this security issue is to use HttpOnly cookies only for
 The second security issue that the website contains is unsatinised coding practices that could be a risk to HTML injections for example. There is a chunk of code which basically asks for an input for the name of the user, now the only satinisation of this code is that it does not take value's length that are less than zero. This means that an attacker could theoretically posts a phishing link but it will only apply to their localStorage. Regardless of local or not, this is an example of why there should be code satinisation. 
 <br></br>
 
-<img width="1039" height="423" alt="image" src="https://github.com/user-attachments/assets/58393a0e-eb68-4fe2-b94d-7ef8513c99ab" />
+<img width="1913" height="923" alt="image" src="https://github.com/user-attachments/assets/d9c702fc-ec51-4d0f-b23e-c6ed708ce2ec" />
 <br></br>
 
-<img width="1905" height="928" alt="image" src="https://github.com/user-attachments/assets/9d45c6af-efa5-4f24-8ae3-8dbcefc61099" />
+<img width="1037" height="414" alt="image" src="https://github.com/user-attachments/assets/5c033900-e62b-4826-86e5-af462ecaeceb" />
 <br></br>
 
 The injected code example shows how unsatinised the website code is by using this injection example in the input username field. The injection code a link to example.com with a message saying Click Me and is used only for testing purposes.
@@ -52,7 +52,6 @@ Another example is that if the attacker knows the path of a HTML page, they coul
 <img width="1980" height="593" alt="image" src="https://github.com/user-attachments/assets/cc5fdb91-0bb6-4f7c-b5b8-ff7acdcf4306" />
 
 
-- html injection
 - if user knows the path to website, they can input the path to bypass the security check
 
 - could allow for malware to be distributed easily
