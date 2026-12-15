@@ -51,28 +51,38 @@ This injection example showcase shows that the website code is vulnerable to HTM
 Another example is that if the attacker knows the path of a HTML page, they could easily go to that exact page. For context, I the assignment that I did for this website requires a login page for the learning goals page and the way that I manage to do this is to create another HTML page that was just for the login. So if a user clicks on the learning goals tab, they would go to the login HTML page instead have to input the correct password to login.
 <br></br>
 
+<img width="777" height="169" alt="image" src="https://github.com/user-attachments/assets/957cdec5-bb7f-4689-82f2-b4e4f4e6ae7a" />
+<br></br>
+
+
+This HTML code shows how does the redirection of the learning goals page works and spoiler warning, it is not that impressive as it only directs it to the HTML login page.
+
 <img width="1980" height="593" alt="image" src="https://github.com/user-attachments/assets/cc5fdb91-0bb6-4f7c-b5b8-ff7acdcf4306" />
 <br></br>
 
-This HTML code shows how does the redirection of the learning goals page works and spoiler warning, it is not that impressive.
+If the attacker knew the path they could just go to the learning goals page via actually searching for it in the search bar like this example.
+<br></br>
 
-<img width="777" height="169" alt="image" src="https://github.com/user-attachments/assets/957cdec5-bb7f-4689-82f2-b4e4f4e6ae7a" />
+<img width="1915" height="531" alt="image" src="https://github.com/user-attachments/assets/7eff5aea-d4a1-4335-820e-26635ee25df6" />
+<br></br>
+
+<img width="1915" height="665" alt="image" src="https://github.com/user-attachments/assets/c64ac538-f632-4f20-8fa9-945f1671e0e8" />
+<br></br>
 
 
-- if user knows the path to website, they can input the path to bypass the security check
+The impact of this vulnerabilities is that the website's content could be changed to offensive or misleading messages, imagery or announcements. The attacker could inject code that could lead to phishing attempts. credential theft or escalation to XSS. The impact of the login HTML issue is that an attacker could access resources easily without needing the password. The attacker could potentially access admin accounts on the website as they could input the user id in the search bar and access the account, there they could make admin changes that give them full control of the site.
 
-- could allow for malware to be distributed easily
-- could allow for the attacker to access resouces that they are not authorised to see.
 
-- 
+The way to mitigate these vulnerabilities is to simply add code santasisation so that HTML injections could not be injected into the website by having checks in place. A way to mitigate the unauthorised access is to make sure that the query includes an authorisation check such as user id is equal to this user. Also deny any resources that are not meant for the public by default and test the previous two mitigation strategies via using a non-admin account and attempting to do the previous vulnerabilities above.
 
 
 ### Security Issue #3: Exposed Code
-- clearly showing the creditionals for the login page in the JavaScript code
+The final security issue that I found and would like to discuss on is exposed code, exposed code in terms of security is when there is hard coded values such as login credentials or APIs that are out in the open and everyone can see them via inspecting the website code. In the website's JavaScript code
+
 
 - allows the attacker to login easily
 
 - remove pieces of the code and keep any creditional related stuff on the backend
 
-
+## Conclusion
 
