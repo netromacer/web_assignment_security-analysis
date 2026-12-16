@@ -1,71 +1,92 @@
-# Web Assignment Security Analysis
+# web_assignment_security-analysis
 
-## Introduction
-This is a security analysis of a website I built for a university assignment. It looks at vulnerabilities in the site's HTML and JavaScript, their impact on users and a business, and how to fix them, so that you can learn how to patch them too.
+## Introduction?
+This is a security analysis on an assignment that was basically creating a website that analyses the potential security vulnerabilities that exist in the website's HTML and JavaScript code. This is also goes to the impact the vulnerabilities have to the user and business. Finally this will go through the mitigation to patch the vulnerabilities so that the person who is reading this can also learn how to patch these vulnerabilities.
+<br></br>
 
 ## Legal Disclaimer
-I own this website, so I am authorised to test it with the tools and methods shown here. Do not replicate them on any website unless you own it or have the owner's permission.
+This is a website that I made during university and so the tools and methods I used on this website that I own are completely legal to use in my case. Please do not replicate any of these unless you are the owner of the website or have permission from the website owner.
+<br></br>
 
-## Why?
-I'm learning how front-end and back-end web technologies work from a security perspective, and wanted to apply that to a real project. This site was a first-year assignment. I remember trying my best to meet the requirements and get a decent grade. I knew the code was insecure, but I wondered whether there were more flaws than met the eye.
+## WHY?
+The reason why I am performing a security analysis on a first year's university student's website assignment is that I was currently learning how to web technologies, both front-end and back-end work in a security perspective and I want to apply some of the things I have learnt through a project. I often look back on how poorly how it look and remember how I was trying to do my best to put in the requirements that it the assignment asked for a got a decent grade on it. I knew the website's code was insecure but I always wonder if there was more flaws in it than meets the eye.
+<br></br>
 
 ## Security Issues
 
-### Issue 1: Data stored in localStorage
-The site uses `localStorage` to store the username, under the key `username`. This is low risk because it is only a username. It would become serious if user IDs or passwords were stored the same way, because `localStorage` is not encrypted and any script running on the page can read it.
+### Security Issue #1: localStorage
+The first security issue that is in the website code is the use of localStorage it is used to store only for the username of the website with the key named username and the value being the actual username. While in this case, it is not catastrophic since the data in the localStorage is just username. It can get severe quickly if the introduction of user id or passwords are present since they are not encrypted and also vulnerable to cross site scripting (XSS) attacks.
+<img width="817" height="319" alt="image" src="https://github.com/user-attachments/assets/f53d2e0c-91c6-473c-9f5d-46e86907fc54" />
+<br></br>
 
-<img width="817" height="319" alt="Code using localStorage to store the username" src="https://github.com/user-attachments/assets/f53d2e0c-91c6-473c-9f5d-46e86907fc54" />
+Theoretically if in this case I used localStorage to not only store the username but also the user id and password, the attacker could exfilerate the data through a file explorer if they had physical or remote access to my computer. They could also inject XSS code to potentially make changes to the data or read it easily. 
+<br></br>
 
-If I had stored a password there, an attacker with access to my computer and browser could read it. An attacker who achieved cross-site scripting (XSS) could read, change or send it elsewhere.
+The best way to mitigate this security issue is to never store passwords in the browser at all. Instead, once the server verifies a login, it should keep the session in a cookie with the HttpOnly, Secure and SameSite attributes set. HttpOnly stops client-side JavaScript from reading the cookie, which is what protects against the XSS scenario above. It doesn't stop everything on its own though, since cookies sent automatically by the browser are still exposed to cross-site request forgery (CSRF), which is basically tricking an authenitcated user into submitting an unintended request to a trusted site, so that still needs its own mitigation such as SameSite or CSRF tokens. I included a link to the [documentation](https://community.owasp.org/HttpOnly) for anyone who is interested how HttpOnly works and how to implement it.
+<br></br>
 
-**Mitigation:** Never store passwords in the browser. After a server verifies a login, keep the session identifier in a cookie with the `HttpOnly`, `Secure` and `SameSite` attributes. `HttpOnly` stops JavaScript from reading the cookie. Because browsers send cookies automatically, also protect against cross-site request forgery (CSRF), where a logged-in user is tricked into sending an unintended request. See the [HttpOnly documentation](https://community.owasp.org/HttpOnly).
+### Security Issue #2: Unsatinised Code
+The second security issue that the website contains is unsatinised coding practices that could be a risk to HTML injections for example. There is a chunk of code which basically asks for an input for the name of the user, now the only satinisation of this code is a check on the input length. This means that an attacker could theoretically posts a phishing link but it will only apply to their localStorage. Regardless of local or not, this is an example of why there should be code satinisation. 
+<br></br>
 
-### Issue 2: Unsanitised input (HTML injection)
-The site asks for the user's name, and the only check is on the length of the input. The content itself is never sanitised, so HTML typed into the field is rendered as part of the page.
+<img width="1913" height="923" alt="image" src="https://github.com/user-attachments/assets/d9c702fc-ec51-4d0f-b23e-c6ed708ce2ec" />
+<br></br>
 
-<img width="1913" height="923" alt="The name input on the website" src="https://github.com/user-attachments/assets/d9c702fc-ec51-4d0f-b23e-c6ed708ce2ec" />
+<img width="1037" height="414" alt="image" src="https://github.com/user-attachments/assets/5c033900-e62b-4826-86e5-af462ecaeceb" />
+<br></br>
 
-<img width="1037" height="414" alt="Code handling the name input" src="https://github.com/user-attachments/assets/5c033900-e62b-4826-86e5-af462ecaeceb" />
+The injected code example shows how unsatinised the website code is by using this injection example in the input username field. The injection code a link to example.com with a message saying Click Me and is used only for testing purposes.
+<br></br>
 
-To test this, I entered a harmless link to example.com:
+`<a href="https://example.com/">Click Me</a>`
+<br></br>
 
-```html
-<a href="https://example.com/">Click Me</a>
-```
+<img width="1903" height="907" alt="image" src="https://github.com/user-attachments/assets/5bc2eecb-e493-4b04-801b-f6f629459693" />
+<br></br>
 
-<img width="1903" height="907" alt="Injected link rendered on the page" src="https://github.com/user-attachments/assets/5bc2eecb-e493-4b04-801b-f6f629459693" />
+This injection example showcase shows that the website code is vulnerable to HTML injections.
+<br></br>
 
-The link renders, which confirms the HTML injection.
 
-**Impact:** Here the value is saved only in the visitor's own `localStorage`, so I could only affect my own browser. If the same pattern handled input shown to other users, such as a value from a URL or a database, an attacker could add misleading content or phishing links, or escalate to XSS.
+Another example is that if the attacker knows the path of a HTML page, they could easily go to that exact page. For context, I the assignment that I did for this website requires a login page for the learning goals page and the way that I manage to do this is to create another HTML page that was just for the login. So if a user clicks on the learning goals tab, they would go to the login HTML page instead have to input the correct password to login.
+<br></br>
 
-**Mitigation:** Insert user input with `textContent` rather than `innerHTML`, so it is treated as text. If some HTML must be allowed, pass it through a well-maintained sanitisation library.
+<img width="777" height="169" alt="image" src="https://github.com/user-attachments/assets/957cdec5-bb7f-4689-82f2-b4e4f4e6ae7a" />
+<br></br>
 
-### Issue 3: Login page can be bypassed
-The assignment required a login before the learning goals page. I did this by making a separate HTML login page, and pointing the learning goals tab to it.
 
-<img width="777" height="169" alt="Link from the learning goals tab to the login page" src="https://github.com/user-attachments/assets/957cdec5-bb7f-4689-82f2-b4e4f4e6ae7a" />
+This HTML code shows how does the redirection of the learning goals page works and spoiler warning, it is not that impressive as it only directs it to the HTML login page.
+<br></br>
 
-The redirect is not very impressive: it only sends you to the login page. Nothing protects the learning goals page itself, so anyone who knows its path can type it into the address bar and skip the login.
+<img width="1980" height="593" alt="image" src="https://github.com/user-attachments/assets/cc5fdb91-0bb6-4f7c-b5b8-ff7acdcf4306" />
+<br></br>
 
-<img width="1980" height="593" alt="Entering the learning goals path in the address bar" src="https://github.com/user-attachments/assets/cc5fdb91-0bb6-4f7c-b5b8-ff7acdcf4306" />
+If the attacker knew the path they could just go to the learning goals page via actually searching for it in the search bar like this example.
+<br></br>
 
-<img width="1915" height="531" alt="Navigating directly to the page" src="https://github.com/user-attachments/assets/7eff5aea-d4a1-4335-820e-26635ee25df6" />
+<img width="1915" height="531" alt="image" src="https://github.com/user-attachments/assets/7eff5aea-d4a1-4335-820e-26635ee25df6" />
+<br></br>
 
-<img width="1915" height="665" alt="Learning goals page loaded without logging in" src="https://github.com/user-attachments/assets/c64ac538-f632-4f20-8fa9-945f1671e0e8" />
+<img width="1915" height="665" alt="image" src="https://github.com/user-attachments/assets/c64ac538-f632-4f20-8fa9-945f1671e0e8" />
+<br></br>
 
-**Impact:** Content meant to be restricted is open to anyone. On a real site with user or admin pages, this kind of flaw could expose private data or administrative functions.
 
-**Mitigation:** Check authorisation on the server for every request to a protected page, and deny access by default. Then test it by requesting those pages while logged out and with a non-admin account.
+The impact of this vulnerabilities is that the website's content could be changed to offensive or misleading messages, imagery or announcements. The attacker could inject code that could lead to phishing attempts, credential theft or escalation to XSS. The impact of the login HTML issue is that an attacker could access resources easily without needing the password, simply by knowing or guessing the page's path.
+<br></br>
 
-### Issue 4: Hardcoded password
-The password check is written in the site's JavaScript, so anyone can read the password using the browser's developer tools. I'm sure others doing a web security analysis would find this as humorous as I did.
+The way to mitigate these vulnerabilities is to simply add code satinisation so that HTML injections could not be injected into the website by having checks in place. A way to mitigate the unauthorised access is to make sure that every request to a protected page is checked on the server side, and deny any resources that are not meant for the public by default. Test the previous two mitigation strategies via using a non-admin account and attempting to do the previous vulnerabilities above.
+<br></br>
 
-<img width="1703" height="764" alt="Password visible in the JavaScript source" src="https://github.com/user-attachments/assets/34fdcfc3-94f3-4d68-9fea-1c4f5f862c58" />
+### Security Issue #3: Exposed Code
+The final security issue that I found and would like to discuss on is exposed code, exposed code in terms of security is when there is hard coded values such as login credentials or APIs that are out in the open and everyone can see them via inspecting the website code. In the website's JavaScript code, there is a simple check to check if the password is correct for the login page as shown here via inspect and I am sure many other people who are performing a web penetration test or a web security analysis would find this humorous as I did.
+<br></br>
 
-**Impact:** Anyone can log in. There is little to protect on this site, but the same mistake on a banking site's admin account could let an attacker create extra accounts to keep access, and steal data or money.
+<img width="1703" height="764" alt="image" src="https://github.com/user-attachments/assets/34fdcfc3-94f3-4d68-9fea-1c4f5f862c58" />
+<br></br>
 
-**Mitigation:** Remove the password from the front-end code and verify logins on the server, storing only salted password hashes (for example with bcrypt or Argon2). Once a login succeeds, issue a session cookie as described in Issue 1.
+The impact of this sort of security issue is that the attacker would get a laugh out of this and also they would be able to login very easily to the login page. While this has nothing really special in this website, if for example a banking website had this sort of issue for the admin account, the bank website would get hacked and the attacker could escalate their privileges by adding in a separate account that allows the attacker for persistence and potentially steal data or finances. 
+
+The best way to mitigate this type of vulnerability is to outright remove the code and keep any creditational related stuff on the back end securely. The implementation of HttpOnly helps with keeping the session secure once logged in too, since it works only on the browser, meaning that it blocks client-side JavaScript while the server can receive the cookie, though it does nothing to fix a hardcoded password like this one, that needs removing entirely and verifying on the server instead.
 
 ## Conclusion
 
