@@ -56,6 +56,7 @@ Another example is that if the attacker knows the path of a HTML page, they coul
 
 
 This HTML code shows how does the redirection of the learning goals page works and spoiler warning, it is not that impressive as it only directs it to the HTML login page.
+<br></br>
 
 <img width="1980" height="593" alt="image" src="https://github.com/user-attachments/assets/cc5fdb91-0bb6-4f7c-b5b8-ff7acdcf4306" />
 <br></br>
@@ -71,18 +72,21 @@ If the attacker knew the path they could just go to the learning goals page via 
 
 
 The impact of this vulnerabilities is that the website's content could be changed to offensive or misleading messages, imagery or announcements. The attacker could inject code that could lead to phishing attempts. credential theft or escalation to XSS. The impact of the login HTML issue is that an attacker could access resources easily without needing the password. The attacker could potentially access admin accounts on the website as they could input the user id in the search bar and access the account, there they could make admin changes that give them full control of the site.
-
+<br></br>
 
 The way to mitigate these vulnerabilities is to simply add code santasisation so that HTML injections could not be injected into the website by having checks in place. A way to mitigate the unauthorised access is to make sure that the query includes an authorisation check such as user id is equal to this user. Also deny any resources that are not meant for the public by default and test the previous two mitigation strategies via using a non-admin account and attempting to do the previous vulnerabilities above.
-
+<br></br>
 
 ### Security Issue #3: Exposed Code
-The final security issue that I found and would like to discuss on is exposed code, exposed code in terms of security is when there is hard coded values such as login credentials or APIs that are out in the open and everyone can see them via inspecting the website code. In the website's JavaScript code
+The final security issue that I found and would like to discuss on is exposed code, exposed code in terms of security is when there is hard coded values such as login credentials or APIs that are out in the open and everyone can see them via inspecting the website code. In the website's JavaScript code, there is a simple check to check if the password is correct for the login page as shown here via inspect and I am sure many other people who are performing a web penetration test or a web security analysis would find this humorous as I did.
+<br></br>
 
+<img width="1703" height="764" alt="image" src="https://github.com/user-attachments/assets/34fdcfc3-94f3-4d68-9fea-1c4f5f862c58" />
+<br></br>
 
-- allows the attacker to login easily
+The impact of this sort of security issue is that the attacker would get a laugh out of this and also they would be able to login very easily to the login page. While this has nothing really special in this website, if for example a banking website had this sort of issue for the admin account, the bank website would get hacked and the attacker could escalate their privileges by adding in a separate account that allows the attacker for persistence and potentially steal data or finances. 
 
-- remove pieces of the code and keep any creditional related stuff on the backend
+The best way to migrate this type of vulnerability is to outright remove the code and keep any creditational related stuff on the back end securely. The implementation of HttpOnly helps with this vulnerability too as HttpOnly works only on the browser, meaning that it blocks client-side JavaScript while the server can receive the cookie.
 
 ## Conclusion
 
